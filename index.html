@@ -68,33 +68,10 @@ header p{margin:2px 0 0;font-weight:900;letter-spacing:1px;color:#000}
 .gateAnswerBox{display:none;background:#E8F5E9;border:3px solid #2E7D32;border-radius:16px;padding:14px;margin:10px 0}
 .gateAnswerBox b{font-size:20px;color:#1B5E20}
 
-/* BOTÓN APOYAR A LA IGLESIA - GRANDE PALPITANTE */
-.apoyarWrap{padding:10px 12px 4px;text-align:center}
-#apoyarIglesiaBtn{
-  width:100%;max-width:560px;margin:0 auto;display:block;
-  font-size:24px;font-weight:900;letter-spacing:.5px;line-height:1.2;
-  color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);
-  background:linear-gradient(90deg,#FFD700,#FF6B00,#FF2D95,#7B2FF7,#00C2FF,#00E676,#FFD700);
-  background-size:300% 100%;
-  border:4px solid #fff;border-radius:22px;
-  padding:18px 14px;cursor:pointer;
-  box-shadow:0 8px 0 #6d1a00,0 14px 28px rgba(0,0,0,.45),0 0 0 4px #FFD700;
-  animation:apoyarLatido 1.1s ease-in-out infinite, apoyarBrillo 3s linear infinite;
-}
-#apoyarIglesiaBtn small{display:block;font-size:14px;font-weight:800;margin-top:4px;opacity:.95;text-shadow:none;color:#fff}
-#apoyarIglesiaBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #6d1a00,0 8px 18px rgba(0,0,0,.4)}
-@keyframes apoyarLatido{0%,100%{transform:scale(1)}25%{transform:scale(1.05)}40%{transform:scale(1.02)}55%{transform:scale(1.06)}70%{transform:scale(1.01)}}
-@keyframes apoyarBrillo{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-.apoyarMini{font-size:15px;font-weight:800;color:#7B2FF7;background:#FFF8E1;border:2px dashed #FF9800;border-radius:999px;padding:8px 14px;margin:8px auto;display:inline-block}
 
 </style></head>
 <body>
-<header><h1>✝️ Luz y Palabra</h1><p>APRENDE • ESCUCHA • JUEGA</p><button type="button" onclick="compartirLuzPalabra()" style="width:100%;max-width:560px;margin:8px auto 2px;display:block;font-size:17px;font-weight:900;line-height:1.2;color:#fff;background:linear-gradient(90deg,#00C853,#00B0FF,#7B2FF7);border:3px solid #fff;border-radius:999px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 #1a3a00,0 8px 16px rgba(0,0,0,.30);animation:apoyarLatido 1.1s ease-in-out infinite">📤 Compartir LuzPalabra con mis amigos<span style="display:block;font-size:12px;font-weight:800;margin-top:2px">✝️ Mándala por WhatsApp, Facebook o mensaje</span></button><div id="progresoTexto" style="display:none">⭐ Puntos: 0 • ✅ Correctas: 0 de 0</div></header>
-<!-- BOTÓN APOYAR A LA IGLESIA - PEGADO ARRIBA PARA QUE SE VEA -->
-<div style="padding:12px 12px 4px;text-align:center;background:#4B0082">
-  <button type="button" onclick="abrirApoyarIglesia()" style="width:100%;max-width:560px;margin:0 auto;display:block;font-size:26px;font-weight:900;line-height:1.2;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);background:linear-gradient(90deg,#FFD700,#FF6B00,#FF2D95,#7B2FF7,#00C2FF);background-size:200% 100%;border:5px solid #fff;border-radius:22px;padding:20px 12px;cursor:pointer;box-shadow:0 8px 0 #6d1a00,0 14px 28px rgba(0,0,0,.45),0 0 0 4px #FFD700;animation:apoyarLatido 1.1s ease-in-out infinite">💛 APOYAR A LA IGLESIA $<span style="display:block;font-size:15px;font-weight:800;margin-top:6px">🙏 Toca aquí para bendecir con tu ofrenda</span></button>
-</div>
-
+<header><h1>✝️ Luz y Palabra</h1><p>APRENDE • ESCUCHA • JUEGA</p><button type="button" onclick="compartirLuzPalabra()" style="width:100%;max-width:560px;margin:8px auto 2px;display:block;font-size:17px;font-weight:900;line-height:1.2;color:#fff;background:linear-gradient(90deg,#00C853,#00B0FF,#7B2FF7);border:3px solid #fff;border-radius:999px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 #1a3a00,0 8px 16px rgba(0,0,0,.30);animation:latidoSuave 1.1s ease-in-out infinite">📤 Compartir LuzPalabra con mis amigos<span style="display:block;font-size:12px;font-weight:800;margin-top:2px">✝️ Mándala por WhatsApp, Facebook o mensaje</span></button><div id="progresoTexto" style="display:none">⭐ Puntos: 0 • ✅ Correctas: 0 de 0</div></header>
 <div class="topbar"><span class="nivel">Nivel 1</span><span class="puntos">💎 <span id="puntos">0</span> puntos</span></div>
 <div class="menu">
 <button class="btn3d" onclick="show('quiz')">⭐ Preguntas</button>
@@ -415,12 +392,6 @@ function cerrarGateYSeguir(){
   try{ if(typeof speak==='function') speak('Muy bien, seguimos aprendiendo.'); }catch(e){}
 }
 
-/* ==== APOYAR A LA IGLESIA ==== */
-function abrirApoyarIglesia(){
-  try{ if(typeof speak==='function') speak('Gracias por apoyar a la iglesia. Dios te bendiga y te multiplique.'); }catch(e){}
-  document.getElementById('apoyarGracias').style.display='none';
-  document.getElementById('apoyarOverlay').classList.add('show');
-}
 
 function compartirLuzPalabra(){
   var texto='Mira esta app LuzPalabra, aprende la Biblia jugando, está bien bonita. Bájala aquí: https://play.google.com/store/apps/details?id=com.luzpalabra.app';
@@ -435,77 +406,12 @@ function compartirLuzPalabra(){
   }
 }
 
-function copiarCLABE(){
-  var c="728969000009600769";
-  var done=function(){ var s=document.getElementById('copiadoCLABE'); if(s){ s.textContent='¡CLABE copiada! Ya puedes pegarla en tu app de banco.'; s.style.color='#1B5E20'; s.style.fontWeight='900'; } try{ if(typeof speak==='function') speak('CLABE copiada. Ya puedes pegarla en tu app de banco.'); }catch(e){} };
-  try{
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(c).then(done).catch(function(){ fallbackCopiar(c, done); });
-    } else { fallbackCopiar(c, done); }
-  }catch(e){ fallbackCopiar(c, done); }
-}
-function fallbackCopiar(texto, done){
-  try{
-    var ta=document.createElement('textarea'); ta.value=texto; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
-  }catch(e){
-    var s=document.getElementById('copiadoCLABE'); if(s) s.textContent='Copia el número a mano: '+texto;
-  }
-}
 
-function cerrarApoyar(){
-  document.getElementById('apoyarOverlay').classList.remove('show');
-}
-function elegirMontoApoyar(v){
-  document.getElementById('apoyarMonto').value = v;
-  try{ if(typeof speak==='function') speak('Gracias por tu ofrenda de ' + v + ' pesos.'); }catch(e){}
-}
-function confirmarApoyarIglesia(){
-  var m = document.getElementById('apoyarMonto').value;
-  var met = document.getElementById('apoyarMetodo').value;
-  document.getElementById('apoyarGraciasTexto').textContent = 'Tu ofrenda de $' + m + ' por ' + met + ' es una bendición. ¡Dios te multiplique y te bendiga a ti y a tu familia!';
-  document.getElementById('apoyarGracias').style.display='block';
-  try{ if(typeof speak==='function') speak('Gracias por tu ofrenda. Dios te bendiga y te multiplique.'); }catch(e){}
-}
-function cerrarApoyarYVerAnuncio(){
-  cerrarApoyar();
-  try{ if(typeof abrirGate==='function'){ abrirGate(); } }catch(e){}
-}
 
 </script>
 <!-- PUERTA: NO SABE LA RESPUESTA -->
 <!-- Puerta vieja eliminada: respuestas ya no se bloquean -->
-<div id="apoyarOverlay" class="gateOverlay" role="dialog" aria-modal="true">
-  <div class="gateBox" style="border-color:#FF2D95">
-    <div style="font-size:52px">⛪ 💛</div>
-    <h3 style="font-size:26px">APOYAR A LA IGLESIA $</h3>
-    <p><b>Gracias por sembrar en este ministerio.</b><br>Tu ofrenda ayuda a que LuzPalabra siga gratis para todos los hermanos y a bendecir a la iglesia.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0">
-      <button class="gateBtn" style="width:auto;padding:12px 18px;background:#FFD700;color:#3d0a00" onclick="elegirMontoApoyar('2')">$2</button>
-      <button class="gateBtn" style="width:auto;padding:12px 18px;background:#FF9800;color:#fff" onclick="elegirMontoApoyar('5')">$5</button>
-      <button class="gateBtn" style="width:auto;padding:12px 18px;background:#FF2D95;color:#fff" onclick="elegirMontoApoyar('10')">$10</button>
-      
-    </div>
-    <div class="gateOfrendaBox" style="display:block">
-      <label>¿Cuánto quieres ofrendar?</label>
-      <select id="apoyarMonto"><option value="2">$2 MXN - semilla chiquita</option><option value="5" selected>$5 MXN - con amor</option><option value="10">$10 MXN - para la iglesia</option><option value="otro">Otro monto - lo que Dios te ponga</option></select>
-      <label>¿Cómo quieres darla?</label>
-      <select id="apoyarMetodo"><option>Transferencia - CLABE Spin by Oxxo los datos</option><option>PayPal</option><option>Mercado Pago</option><option>En la iglesia</option></select>
-      <p style="font-size:14px;color:#111;font-weight:700">Transfiere a esta CLABE de Spin by Oxxo:<br><b style='display:inline-block;font-size:22px;letter-spacing:1px;color:#000;background:#fff;border:3px solid #000;border-radius:10px;padding:8px 12px;font-weight:900'>7289 6900 0009 6007 69</b><br><span style='font-size:13px;color:#FFE082'>A nombre de LuzPalabra - Iglesia</span><br><button onclick="copiarCLABE()" style='margin-top:8px;padding:10px 18px;border:none;border-radius:999px;background:#FFD700;color:#000;font-weight:900;cursor:pointer'>📋 Copiar CLABE</button><br><span id='copiadoCLABE' style='font-size:12px;color:#A5D6A7'></span></p>
-    </div>
-    <button class="gateBtn gateOfrenda" onclick="confirmarApoyarIglesia()">💛 ✅ YA DI MI OFRENDA - DIOS TE BENDIGA</button>
-    
-    <div id="apoyarGracias" style="display:none;background:#E8F5E9;border:3px solid #2E7D32;border-radius:16px;padding:14px;margin:10px 0">
-      <b style="font-size:20px;color:#1B5E20">¡Gracias, hermano! 💛</b>
-      <p id="apoyarGraciasTexto" style="font-size:16px"></p>
-      <button class="gateBtn" style="background:#2E7D32;color:#fff" onclick="cerrarApoyar()">➡️ SEGUIR JUGANDO</button>
-    </div>
-    <button class="gateBtn gateCerrar" onclick="cerrarApoyar()">✖️ Cerrar</button>
-    <p style="font-size:12px;color:#888">“Cada uno dé como propuso en su corazón.” — 2 Corintios 9:7</p>
-  </div>
-</div>
 
-<!-- BOTÓN FLOTANTE APOYAR - SIEMPRE VISIBLE ABAJO -->
 
 <div style="height:10px"></div>
 
